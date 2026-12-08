@@ -29,11 +29,18 @@ public class Alarm extends BroadcastReceiver {
   @Override public void onReceive(Context c, Intent in) {
     if ("post".equals(in.getAction())) {
       NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
-      nm.createNotificationChannel(new NotificationChannel("posts", "Post reminders", NotificationManager.IMPORTANCE_HIGH));
-      PendingIntent open = PendingIntent.getActivity(c, 1, new Intent(c, MainActivity.class), PendingIntent.FLAG_IMMUTABLE);
-      nm.notify(1, new Notification.Builder(c, "posts").setSmallIcon(android.R.drawable.ic_popup_reminder)
+      NotificationChannel ch = new NotificationChannel("posts_sound", "Post reminders", NotificationManager.IMPORTANCE_HIGH);
+      ch.setSound(android.media.RingtoneManager.getDefaultUri(android.media.RingtoneManager.TYPE_ALARM),
+          new android.media.AudioAttributes.Builder().setUsage(android.media.AudioAttributes.USAGE_ALARM).build());
+      ch.enableVibration(true);
+      nm.createNotificationChannel(ch);
+      nm.deleteNotificationChannel("posts"); // remove the old, quieter reminder channel from version 1.0
+      Intent go = new Intent(c, MainActivity.class).putExtra("fromReminder", true).putExtra("slot", in.getIntExtra("slot", -1))
+          .addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
+      PendingIntent open = PendingIntent.getActivity(c, 1, go, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
+      nm.notify(1, new Notification.Builder(c, "posts_sound").setSmallIcon(android.R.drawable.ic_popup_reminder)
           .setContentTitle("Time to post: " + NAME[in.getIntExtra("slot", 0)])
-          .setContentText("Tap to copy or share").setContentIntent(open).setAutoCancel(true).build());
+          .setContentText("Tap to copy the post").setContentIntent(open).setAutoCancel(true).build());
     }
     schedule(c);
   }
