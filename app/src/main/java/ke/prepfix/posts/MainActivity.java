@@ -3,6 +3,7 @@ import android.app.Activity;
 import android.content.*;
 import android.os.*;
 import android.webkit.*;
+import android.content.ContentValues;
 
 public class MainActivity extends Activity {
   WebView web;
@@ -56,6 +57,46 @@ public class MainActivity extends Activity {
   @JavascriptInterface public void share(String t) {
     Intent i = new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, t);
     startActivity(Intent.createChooser(i, "Share post"));
+  }
+  // Share the post picture with the post text (WhatsApp keeps the text as the caption).
+  @JavascriptInterface public void shareImg(String path, String t) {
+    runOnUiThread(() -> {
+      boolean has = true;
+      try { getAssets().openFd(path).close(); } catch (Exception e) { has = false; }
+      if (!has) { share(t); return; }
+      ((ClipboardManager) getSystemService(CLIPBOARD_SERVICE)).setPrimaryClip(ClipData.newPlainText("post", t));
+      Intent i = new Intent(Intent.ACTION_SEND).setType("image/jpeg")
+          .putExtra(Intent.EXTRA_STREAM, ImgProvider.uriFor(path)).putExtra(Intent.EXTRA_TEXT, t)
+          .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+      i.setClipData(ClipData.newRawUri("post", ImgProvider.uriFor(path)));
+      startActivity(Intent.createChooser(i, "Share post with picture"));
+      android.widget.Toast.makeText(this, "Text copied too: paste it if the app leaves it out", android.widget.Toast.LENGTH_LONG).show();
+    });
+  }
+  // Save the post picture to the phone's Pictures/Money Posts folder.
+  @JavascriptInterface public void saveImg(String path) {
+    runOnUiThread(() -> {
+      try {
+        String name = "Money Toolkit " + path.replaceAll(".*/", "");
+        java.io.OutputStream out;
+        if (Build.VERSION.SDK_INT >= 29) {
+          ContentValues v = new ContentValues();
+          v.put(android.provider.MediaStore.Images.Media.DISPLAY_NAME, name);
+          v.put(android.provider.MediaStore.Images.Media.MIME_TYPE, "image/jpeg");
+          v.put(android.provider.MediaStore.Images.Media.RELATIVE_PATH, "Pictures/Money Posts");
+          android.net.Uri u = getContentResolver().insert(android.provider.MediaStore.Images.Media.EXTERNAL_CONTENT_URI, v);
+          out = getContentResolver().openOutputStream(u);
+        } else {
+          java.io.File dir = new java.io.File(getExternalFilesDir(android.os.Environment.DIRECTORY_PICTURES), "Money Posts"); dir.mkdirs();
+          out = new java.io.FileOutputStream(new java.io.File(dir, name));
+        }
+        java.io.InputStream in = getAssets().open(path); byte[] b = new byte[16384]; int n;
+        while ((n = in.read(b)) > 0) out.write(b, 0, n); in.close(); out.close();
+        android.widget.Toast.makeText(this, "Picture saved to Gallery (Money Posts)", android.widget.Toast.LENGTH_SHORT).show();
+      } catch (Exception e) {
+        android.widget.Toast.makeText(this, "Could not save the picture", android.widget.Toast.LENGTH_SHORT).show();
+      }
+    });
   }
   @JavascriptInterface public boolean isOn(int slot) { return Alarm.prefs(this).getBoolean("s" + slot, true); }
   @JavascriptInterface public void set(int slot, boolean on) {
