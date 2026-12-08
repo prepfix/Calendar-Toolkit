@@ -1,17 +1,31 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Money Toolkit: 30 days of posts</title>
-<meta name="claude:search" content="A 30-day social media post planner for the Money Toolkit app, with ten posts a day for Facebook and WhatsApp. Pick a day, then copy a post or send it to WhatsApp.">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Calendar Toolkit</title>
+<meta name="claude:search" content="Calendar Toolkit: a 30-day calendar of social media posts for the Money Toolkit app, ten posts a day for Facebook and WhatsApp. Pick a date on the month calendar, open a post time, then copy or share it.">
 <style>
 :root{--bg:#eef5f1;--card:#fff;--ink:#10261d;--mute:#4f675c;--g:#0b6b45;--on:#fff;--line:#cfe0d7;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0c1813;--card:#15261e;--ink:#e7f3ec;--mute:#9db8aa;--g:#4fd098;--on:#06150e;--line:#27443a;color-scheme:dark}}
 :root[data-theme=dark]{--bg:#0c1813;--card:#15261e;--ink:#e7f3ec;--mute:#9db8aa;--g:#4fd098;--on:#06150e;--line:#27443a;color-scheme:dark}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
-main{max-width:600px;margin:auto;padding:16px}h1{font-size:1.5rem;margin:0 0 12px}h2{font-size:1rem;margin:0 0 8px;color:var(--g)}
-#days{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:16px}
-button,a.b{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:8px 12px;cursor:pointer;text-decoration:none}
-button[aria-pressed=true],a.b{background:var(--g);color:var(--on);border-color:var(--g)}
-article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}p{white-space:pre-wrap;margin:0 0 12px;overflow-wrap:anywhere}.r{display:flex;gap:8px}article{border:2px solid var(--c);border-left-width:10px}article h2{background:var(--c);color:#fff;font-size:1.35rem;font-weight:800;padding:10px 12px;border-radius:8px}article.now{border-width:5px 5px 5px 10px;box-shadow:0 0 16px var(--c)}
-#focus{max-width:600px;margin:auto;padding:16px}#focus h2{background:var(--c);color:#fff;font-size:1.35rem;font-weight:800;padding:10px 12px;border-radius:8px}#focus p{background:var(--card);border:2px solid var(--c);border-radius:12px;padding:14px}#fc{width:100%;font-size:1.25rem;font-weight:800;padding:16px;background:var(--c);color:#fff;border:0}
-</style></head><body><main><h1>30 days of Money Toolkit posts</h1><div id="days"></div><div id="list"></div></main><section id="focus" hidden><h2 id="fh"></h2><p id="fp"></p><button id="fc">Copy post</button></section><script>
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,sans-serif}
+main{max-width:560px;margin:auto;padding:10px 12px}
+h1{font-size:1.15rem;margin:0}.top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}#range{color:var(--mute);font-size:.8rem}
+#today{font-weight:700;color:var(--g);font-size:.9rem;margin:0 0 6px}
+.cal{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px;margin-bottom:10px}
+.mh{font-weight:700;font-size:.8rem;color:var(--mute);margin:4px 2px 2px}
+.wk,.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}.wk span{text-align:center;font-size:.7rem;color:var(--mute)}
+.grid button{font:inherit;font-size:.85rem;height:28px;padding:0;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;cursor:pointer}
+.grid button:disabled{border-color:transparent;background:none;color:var(--line);cursor:default}
+.grid button.today{border:2px solid var(--g);font-weight:800}
+.grid button[aria-pressed=true]{background:var(--g);color:var(--on);border-color:var(--g)}
+details{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:8px;margin-bottom:6px}
+summary{list-style:none;cursor:pointer;padding:8px 10px;font-weight:700;display:flex;align-items:center;gap:8px}summary::-webkit-details-marker{display:none}
+summary::after{content:"▸";margin-left:auto;color:var(--c)}details[open] summary::after{content:"▾"}
+summary .t{color:var(--c);min-width:4.6em}details.now{box-shadow:0 0 0 2px var(--c),0 0 10px var(--c)}
+summary small{font-weight:600;color:var(--c);font-size:.75rem}
+.body{padding:0 10px 10px}p{white-space:pre-wrap;margin:0 0 8px;overflow-wrap:anywhere;font-size:.9rem}
+.r{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.r button,.r a{font:inherit;font-size:.85rem;border:0;border-radius:6px;padding:6px 14px;background:var(--c);color:#fff;text-decoration:none;cursor:pointer}
+label{font-size:.8rem;color:var(--mute);display:block;margin-top:6px}
+#focus{max-width:560px;margin:auto;padding:12px}#focus h2{background:var(--c);color:#fff;font-size:1.2rem;font-weight:800;padding:8px 12px;border-radius:8px;margin:0 0 8px}#focus p{background:var(--card);border:2px solid var(--c);border-radius:10px;padding:12px;font-size:.95rem}#fc{width:100%;font:inherit;font-size:1.2rem;font-weight:800;padding:14px;background:var(--c);color:#fff;border:0;border-radius:8px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><main><div class="top"><h1>Calendar Toolkit</h1><span id="range"></span></div><p id="today"></p><div class="cal" id="cal"></div><div id="list"></div></main><section id="focus" hidden><h2 id="fh"></h2><p id="fp"></p><button id="fc">Copy post</button></section><script>
 const T=[
 ["6:00 AM","Money habit","🌅","Good morning! Write today’s budget before you leave.|New day. Decide where your money goes.|Before tea, check your balance.|A small plan beats a big regret.|Today, record every shilling.|Money likes a person who counts it.|What will you not buy today?|Save first, then spend.|Your future self is watching today’s spending.|Two minutes can organise your money.|Broke by mid-month? Start tracking today.|Don’t just earn. Manage.|Know your money before it leaves.|One good habit: write it down.|Plan today so month end is calm.|Small leaks sink big pockets.|Is it a need or a want?|Hustle smart: count what you keep.|Start where you are, with what you have.|A budget is permission to spend wisely.|Check your plan before you check out.|Consistency grows money habits.|Don’t borrow for what can wait.|Pay yourself, even if it’s little.|Memory is not a money record.|Make today a no-waste day.|Your money needs a job.|Review yesterday, improve today.|Clear records, clear mind.|A new week of better money starts with one record.",["Money Toolkit helps you record and plan on your phone.","Quick record takes just a moment, even offline.","See what came in, what went out and what is left."]],
 ["7:30 AM","Accounts","🏦","How much do you have in total, right now?|M-Pesa, bank, SACCO, cash: what’s the sum?|Your money is in four places. Can you see it all?|When did you last count your cash?|Which account is running low?|Balance iko ngapi, all accounts together?|Moved money to the bank? Did you note it?|Where is your emergency money?|Savings mixed with spending money?|Your SACCO savings count too.|Cash in the pocket disappears fastest.|Stop opening five apps to know your balance.|Does your record match your wallet?|Which account pays your rent?|Do you know your total before spending?|Money scattered is money forgotten.|Is your savings account really growing?|Business and home money in one pocket?|What’s left after today’s transport?|Sent money between accounts? Track the move.|One screen for all your balances.|Forgot about that small cash stash?|Know which account to spend from.|Are your balances guesses or records?|Separate it, then protect it.|How much is untouchable this month?|Your bank is only part of the picture.|Check your totals before the weekend.|Month end: where is the money sitting?|See it all, then decide.",["Money Toolkit shows every account and its live balance together.","Add M-Pesa, bank, SACCO, savings and cash, then record money moves between them.","If a balance is off, correct it and your totals stay right."]],
@@ -30,26 +44,56 @@ const BI=t=>t.replace(/[A-Za-z]/g,c=>String.fromCodePoint(c.charCodeAt(0)+(c>='a
 const IN_APP=typeof App!=='undefined';
 // Outside the phone app (e.g. a computer browser) use the browser's own copy and share.
 if(!IN_APP)window.App={copy:t=>{try{navigator.clipboard.writeText(t)}catch(e){}},share:t=>{if(navigator.share)navigator.share({text:t}).catch(()=>{});else window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank')},isOn:()=>false,set:()=>{}};
+const COL=['#9a4d00','#0b5cad','#0b6b45','#b3261e','#6b2fa0','#a8105c','#00696f','#6d4c33','#3544a8','#404b55'];
+const AT=[360,450,540,630,720,810,900,990,1110,1230];
+const FIRST=new Date(2026,11,8); // Day 1 of the posts
+const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const addDays=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const midnight=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())};
+const since=()=>Math.max(0,Math.round((midnight()-FIRST)/864e5));
+// The 30 days repeat: after day 30 a new round of 30 starts.
+const roundStart=()=>addDays(FIRST,Math.floor(since()/30)*30);
+const todayDay=()=>since()%30;
 const todayKey=()=>new Date().toDateString();
-const todayDay=()=>Math.max(0,Math.floor((Date.now()-new Date(2026,11,8))/864e5))%30;
-const days=document.getElementById('days'),list=document.getElementById('list');
+const fmt=d=>d.getDate()+' '+MON[d.getMonth()].slice(0,3);
+const cal=document.getElementById('cal'),list=document.getElementById('list');
+let cur=0;
 function postText(d,s){const [time,name,icon,h,body]=T[s];const text=B(h.split('|')[d])+'\n\n'+M[s][0]+'\n\n'+body[d%3]+'\n\n'+M[s][1+(d+1)%3].split(';').map(x=>'✓ '+x).join('\n')+'\n\n'+BI(P[s][(d+2)%3])+'\n\nGet started: https://money.prepfix.co.ke'+'\n\nShare this with another person and be a blessing.';
 return text.replace(/Money Toolkit/g,B('Money Toolkit')).replace('Get started:',B('Get started:'))}
-function show(d){[...days.children].forEach((b,i)=>b.setAttribute('aria-pressed',i==d));list.textContent='';
-T.forEach(([time,name],s)=>{const post=postText(d,s);
-const a=document.createElement('article');a.setAttribute('style','--c:'+['#9a4d00','#0b5cad','#0b6b45','#b3261e','#6b2fa0','#a8105c','#00696f','#6d4c33','#3544a8','#404b55'][s]);a.innerHTML='<h2></h2><p></p><div class="r"><button>Copy</button><a class="b" href="#">Share</a></div>';
-a.querySelector('h2').textContent=time+', '+name;a.querySelector('p').textContent=post;a.querySelector('a').onclick=e=>{e.preventDefault();App.share(post)};
-const c=a.querySelector('button');c.onclick=()=>{App.copy(post);c.textContent='Copied'};if(IN_APP){const l=document.createElement('label');l.innerHTML='<input type="checkbox"> Remind me at this time daily';const x=l.firstChild;x.checked=App.isOn(s);x.onchange=()=>App.set(s,x.checked);a.append(l)}list.append(a)});
+// Month calendar: one block per month the 30 days touch, weeks start on Monday.
+function drawCal(){const st=roundStart(),en=addDays(st,29),td=todayDay();cal.textContent='';
+document.getElementById('range').textContent=fmt(st)+' – '+fmt(en)+' '+en.getFullYear();
+let m=new Date(st.getFullYear(),st.getMonth(),1);
+while(m<=en){const h=document.createElement('div');h.className='mh';h.textContent=MON[m.getMonth()]+' '+m.getFullYear();cal.append(h);
+const wk=document.createElement('div');wk.className='wk';wk.innerHTML='<span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>';cal.append(wk);
+const g=document.createElement('div');g.className='grid';const cells=[];const lead=(m.getDay()+6)%7;for(let i=0;i<lead;i++)cells.push(document.createElement('span'));
+const last=new Date(m.getFullYear(),m.getMonth()+1,0).getDate();
+for(let day=1;day<=last;day++){const dt=new Date(m.getFullYear(),m.getMonth(),day),i=Math.round((dt-st)/864e5),b=document.createElement('button');b.textContent=day;
+if(i<0||i>29){b.disabled=true}else{b.dataset.i=i;b.setAttribute('aria-label',fmt(dt)+', day '+(i+1));if(i===td)b.classList.add('today');b.onclick=()=>show(i)}cells.push(b)}
+// keep only the weeks that hold at least one of the 30 days
+for(let w=0;w<cells.length;w+=7){const row=cells.slice(w,w+7);if(row.some(c=>c.dataset&&c.dataset.i!==undefined))row.forEach(c=>g.append(c))}
+cal.append(g);m=new Date(m.getFullYear(),m.getMonth()+1,1)}}
+function show(d){cur=d;cal.querySelectorAll('button[data-i]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===d));
+const dt=addDays(roundStart(),d),td=todayDay();
+document.getElementById('today').textContent=(d===td?'Today, ':'')+['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][dt.getDay()]+' '+fmt(dt)+' · Day '+(d+1)+' of 30';
+list.textContent='';
+T.forEach(([time,name],s)=>{const post=postText(d,s),a=document.createElement('details');a.style.setProperty('--c',COL[s]);
+a.innerHTML='<summary><span class="t"></span><span class="n"></span><small></small></summary><div class="body"><p></p><div class="r"><button>Copy</button><a href="#">Share</a></div></div>';
+a.querySelector('.t').textContent=time;a.querySelector('.n').textContent=name;a.querySelector('p').textContent=post;
+a.querySelector('a').onclick=e=>{e.preventDefault();App.share(post)};
+const c=a.querySelector('button');c.onclick=()=>{App.copy(post);c.textContent='Copied ✓'};
+if(IN_APP){const l=document.createElement('label');l.innerHTML='<input type="checkbox"> Remind me at this time daily';const x=l.firstChild;x.checked=App.isOn(s);x.onchange=()=>App.set(s,x.checked);a.querySelector('.body').append(l)}
+list.append(a)});
 try{localStorage.day=JSON.stringify({d:d,on:todayKey()})}catch(e){}mark()}
-function mark(){const n=new Date(),m=n.getHours()*60+n.getMinutes(),at=[360,450,540,630,720,810,900,990,1110,1230];let k=-1;at.forEach((t,i)=>{if(m>=t)k=i});[...list.children].forEach((a,i)=>{const on=i==Math.max(k,0);a.classList.toggle('now',on);a.querySelector('h2').textContent=T[i][0]+', '+T[i][1]+(on?(k<0?' (next)':' (post now)'):'')})}
-for(let i=0;i<30;i++){const b=document.createElement('button');b.textContent=i+1;b.setAttribute('aria-label','Day '+(i+1));b.onclick=()=>show(i);days.append(b)}
+// Glow on the post due now (today only); every post stays folded until you open it.
+function mark(){const n=new Date(),m=n.getHours()*60+n.getMinutes();let k=-1;AT.forEach((t,i)=>{if(m>=t)k=i});const isToday=cur===todayDay();
+[...list.children].forEach((a,i)=>{const on=isToday&&i===Math.max(k,0);a.classList.toggle('now',on);a.querySelector('small').textContent=on?(k<0?'next':'post now'):''})}
+drawCal();
 let start=todayDay();try{const v=JSON.parse(localStorage.day||'null');if(v&&v.on===todayKey())start=v.d}catch(e){}
 show(start);
-const go=()=>{const a=list.querySelector('.now');if(a)a.scrollIntoView({block:'start'})};go();
-window.showToday=()=>{show(todayDay());go()};
-const COL=['#9a4d00','#0b5cad','#0b6b45','#b3261e','#6b2fa0','#a8105c','#00696f','#6d4c33','#3544a8','#404b55'];
+window.showToday=()=>{drawCal();show(todayDay())};
 const main=document.querySelector('main'),F=document.getElementById('focus'),fc=document.getElementById('fc');
-const nowSlot=()=>{const n=new Date(),m=n.getHours()*60+n.getMinutes();let k=0;[360,450,540,630,720,810,900,990,1110,1230].forEach((t,i)=>{if(m>=t-30)k=i});return k};
+const nowSlot=()=>{const n=new Date(),m=n.getHours()*60+n.getMinutes();let k=0;AT.forEach((t,i)=>{if(m>=t-30)k=i});return k};
 // Opened from a reminder: show only that post and a Copy button.
 window.focusPost=slot=>{const s=(slot>=0&&slot<T.length)?slot:nowSlot(),d=todayDay(),post=postText(d,s);
 F.style.setProperty('--c',COL[s]);document.getElementById('fh').textContent=T[s][0]+', '+T[s][1];document.getElementById('fp').textContent=post;
@@ -57,5 +101,7 @@ fc.textContent='Copy post';fc.onclick=()=>{App.copy(post);fc.textContent='Copied
 // Phone Back button: leave the single post and show the full list.
 window.leaveFocus=()=>{if(F.hidden)return false;F.hidden=true;main.hidden=false;showToday();return true};
 if(location.hash==='#now')focusPost(-1);
-setInterval(mark,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)mark()});
+let lastDay=todayKey();
+setInterval(()=>{if(todayKey()!==lastDay){lastDay=todayKey();showToday()}else mark()},30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(todayKey()!==lastDay){lastDay=todayKey();showToday()}else mark()}});
 </script></body></html>
