@@ -1,0 +1,6 @@
+plugins { id 'com.android.application' }
+android {
+  namespace 'ke.prepfix.posts'
+  compileSdk 34
+  defaultConfig { applicationId 'ke.prepfix.posts'; minSdk 26; targetSdk 34; versionCode 1; versionName '1.0' }
+}
